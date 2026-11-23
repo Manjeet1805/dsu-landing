@@ -496,12 +496,19 @@
 
     // ── Calendly Redirect Listener ──
     // When a user finishes booking, redirect to the confirmation page
+    // Forward fbclid for Meta Pixel attribution across domains
     window.addEventListener('message', function(e) {
       if (e.origin === 'https://calendly.com' && e.data && e.data.event === 'calendly.event_scheduled') {
-        // Build redirect URL with Calendly event data
-        var uri = e.data.payload && e.data.payload.event && e.data.payload.event.uri;
-        var invitee = e.data.payload && e.data.payload.invitee && e.data.payload.invitee.uri;
-        window.location.href = 'https://dsu-call-booked.vercel.app/';
+        var redirectUrl = 'https://dsu-call-booked.vercel.app/';
+
+        // Forward fbclid from ad click URL to maintain Meta attribution
+        var params = new URLSearchParams(window.location.search);
+        var fbclid = params.get('fbclid');
+        if (fbclid) {
+          redirectUrl += '?fbclid=' + encodeURIComponent(fbclid);
+        }
+
+        window.location.href = redirectUrl;
       }
     });
   </script>
