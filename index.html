@@ -1,368 +1,257 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="description" content="Watch the video and book your free discovery call with DSU Platinum." />
-  <meta name="robots" content="noindex, nofollow" />
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Book Your Call – DSU Platinum</title>
-  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <meta name="description" content="Watch the video and book your free discovery call with DSU Platinum.">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#fafafa">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <script>document.documentElement.classList.add('js')</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+
   <style>
+    @property --a { syntax:"<angle>"; inherits:false; initial-value:0deg }
+
     :root {
-      --brand-500: #111111;
-      --brand-600: #000000;
-      --brand-400: #333333;
-      --gold-500: #d4a853;
-      --gold-400: #e0bb6a;
-      --gold-600: #b8923f;
-      --surface-100: #ffffff;
-      --surface-200: #f8f8fa;
-      --border-light: rgba(0, 0, 0, 0.06);
-      --border-medium: rgba(0, 0, 0, 0.10);
-      --text-primary: #111118;
-      --text-secondary: #52526b;
-      --text-muted: #8e8ea0;
-      --font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
-      --dark-bg: #0a0a0a;
-      --dark-surface: #141414;
-      --dark-border: rgba(255, 255, 255, 0.06);
+      --bg: #fafafa;
+      --fg: #111;
+      --muted: rgba(0,0,0,.55);
+      --line: rgba(0,0,0,.1);
+      --card: rgba(0,0,0,.025);
+      --radius: 18px;
+      --sans: 'Inter Tight', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      --serif: 'Instrument Serif', Georgia, serif;
     }
 
-    *, *::before, *::after {
-      margin: 0;
-      padding: 0;
-      box-sizing: border-box;
-    }
-
-    html {
-      scroll-behavior: smooth;
-      -webkit-font-smoothing: antialiased;
-      -moz-osx-font-smoothing: grayscale;
-    }
-
+    *, *::before, *::after { margin:0; padding:0; box-sizing:border-box }
+    html { scroll-behavior:smooth; -webkit-font-smoothing:antialiased; -moz-osx-font-smoothing:grayscale }
     body {
-      font-family: var(--font-family);
-      color: var(--text-primary);
-      background-color: var(--surface-100);
-      line-height: 1.6;
-      overflow-x: hidden;
-      min-height: 100vh;
+      font-family: var(--sans); color: var(--fg); background: var(--bg);
+      line-height: 1.6; overflow-x: hidden; min-height: 100vh; font-size: 18px;
+    }
+    img { max-width:100%; height:auto; display:block }
+    a { text-decoration:none; color:inherit }
+
+    /* ========== BACKGROUND LAYERS ========== */
+    .bg-grid {
+      position:fixed; inset:0; z-index:-3; pointer-events:none;
+      background-image:
+        linear-gradient(rgba(0,0,0,.06) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(0,0,0,.06) 1px, transparent 1px);
+      background-size: 64px 64px;
+      -webkit-mask-image: radial-gradient(ellipse 80% 60% at 50% 0%, #000 20%, transparent 75%);
+      mask-image: radial-gradient(ellipse 80% 60% at 50% 0%, #000 20%, transparent 75%);
+    }
+    .spot {
+      position:fixed; inset:0; z-index:-2; pointer-events:none;
+      background:
+        radial-gradient(700px 420px at 50% -6%, rgba(0,0,0,.06), transparent 70%),
+        radial-gradient(420px circle at var(--mx, 50%) var(--my, 50%), rgba(0,0,0,.04), transparent 65%);
+    }
+    .grain {
+      position:fixed; inset:-50%; z-index:50; pointer-events:none; opacity:.045;
+      background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='220' height='220'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 .9 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+      animation: grain 1s steps(6) infinite;
+    }
+    @keyframes grain { 0%{transform:translate(0,0)} 20%{transform:translate(-3%,2%)} 40%{transform:translate(2%,-3%)} 60%{transform:translate(-2%,-2%)} 80%{transform:translate(3%,3%)} 100%{transform:translate(0,0)} }
+    .progress {
+      position:fixed; top:0; left:0; height:3px; width:100%; background:var(--fg);
+      transform:scaleX(0); transform-origin:0 50%; z-index:60;
     }
 
-    img { max-width: 100%; height: auto; display: block; }
-    a { text-decoration: none; color: inherit; }
+    /* ========== REVEAL ========== */
+    .js .reveal {
+      opacity:0; transform:translateY(26px); filter:blur(6px);
+      transition: opacity .9s cubic-bezier(.2,.7,.2,1), transform .9s cubic-bezier(.2,.7,.2,1), filter .9s;
+      transition-delay: var(--d, 0s);
+    }
+    .js .reveal.in { opacity:1; transform:none; filter:none }
 
-    .container {
-      max-width: 720px;
-      margin: 0 auto;
-      padding: 0 16px;
+    /* ========== HEADER ========== */
+    .site-header { display:flex; justify-content:center; padding:26px 20px 4px }
+    .logo { text-decoration:none }
+    .logo img { height:30px; width:auto }
+
+    main { width:100%; max-width:1040px; margin:0 auto; padding:0 20px }
+
+    /* ========== HERO ========== */
+    .hero { text-align:center; padding:48px 0 40px; max-width:860px; margin:0 auto }
+
+    h1 {
+      text-wrap:balance; font-weight:500; font-size:clamp(34px, 6vw, 58px);
+      line-height:1.08; letter-spacing:-.025em;
+    }
+    h1 em, h2 em {
+      font-family:var(--serif); font-style:italic; font-weight:400;
+      letter-spacing:-.01em; font-size:1.08em;
+      background: linear-gradient(100deg, #111 20%, #888 45%, #111 70%);
+      background-size:220% 100%;
+      -webkit-background-clip:text; background-clip:text;
+      color:transparent; -webkit-text-fill-color:transparent;
+      animation: shine 4.5s linear infinite;
+    }
+    @keyframes shine { 0%{background-position:120% 0} 100%{background-position:-100% 0} }
+
+    .lead {
+      color:var(--muted); font-size:clamp(17px, 2.2vw, 20px);
+      margin-top:20px; max-width:580px; margin-inline:auto;
     }
 
-    /* ── HERO ── */
-    .hero {
-      text-align: center;
-      padding: 48px 0 32px;
+    /* ========== STEP LABELS ========== */
+    .step-label {
+      display:flex; align-items:center; gap:12px;
+      font-size:14px; letter-spacing:.14em; text-transform:uppercase;
+      color:var(--muted); margin-bottom:16px;
+    }
+    .step-label.center { justify-content:center }
+    .num {
+      display:inline-flex; align-items:center; justify-content:center;
+      min-width:34px; height:26px; padding:0 10px; border-radius:999px;
+      background:var(--fg); color:var(--bg); font-weight:600; font-size:12px; letter-spacing:.04em;
     }
 
-    .logo-link {
-      display: inline-block;
-      margin-bottom: 32px;
+    /* ========== SECTION HEADINGS ========== */
+    .section-heading {
+      text-align:center; font-weight:500; font-size:clamp(28px, 4.6vw, 42px);
+      letter-spacing:-.025em; line-height:1.1; margin-bottom:30px;
     }
 
-    .logo {
-      height: 32px;
-      width: auto;
-      object-fit: contain;
+    /* ========== VIDEO DARK BAND ========== */
+    .video-band {
+      position:relative; width:100vw; left:50%; margin-left:-50vw;
+      background:#050505; padding:60px 20px 50px; margin-top:20px;
+    }
+    .video-band .step-label { color:rgba(255,255,255,.55) }
+    .video-band .num { background:#fff; color:#050505 }
+    .video-band .section-heading { color:#fff }
+    .video-band .section-heading em {
+      background: linear-gradient(100deg, #fff 20%, #888 45%, #fff 70%);
+      background-size:220% 100%;
+      -webkit-background-clip:text; background-clip:text;
+    }
+    .video-band .hint { color:rgba(255,255,255,.5) }
+    .video-band .scroll-arrow a {
+      border-color:rgba(255,255,255,.18); background:rgba(255,255,255,.05);
+      color:rgba(255,255,255,.55);
+    }
+    .video-band .scroll-arrow a:hover {
+      border-color:#fff; color:#fff; background:rgba(255,255,255,.1);
     }
 
-    .hero-title {
-      font-size: clamp(1.75rem, 5vw, 2.5rem);
-      font-weight: 700;
-      line-height: 1.2;
-      margin-bottom: 12px;
-      color: var(--text-primary);
-      letter-spacing: -0.03em;
+    .video-section { max-width:920px; margin:0 auto; text-align:center }
+
+    .frame {
+      position:relative; padding:2px; border-radius:calc(var(--radius) + 2px);
+      background: conic-gradient(from var(--a), rgba(255,255,255,.08) 0 55%, #fff 80%, rgba(255,255,255,.08) 100%);
+      animation: spin 6s linear infinite;
+      box-shadow: 0 0 90px -10px rgba(255,255,255,.1), 0 40px 90px -30px rgba(0,0,0,.5);
+    }
+    @keyframes spin { to { --a:360deg } }
+
+    .player {
+      position:relative; aspect-ratio:16/9; border-radius:var(--radius);
+      overflow:hidden; background:#000;
     }
 
-    .highlight {
-      background: linear-gradient(135deg, var(--gold-500), var(--gold-400));
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-      background-clip: text;
+    .play-overlay {
+      position:absolute; inset:0; width:100%; border:0; cursor:pointer; color:#fff;
+      display:flex; flex-direction:column; align-items:center; justify-content:center; gap:16px;
+      background: linear-gradient(180deg, rgba(0,0,0,.25), rgba(0,0,0,.6));
+      transition:opacity .3s; z-index:2;
     }
+    .play-overlay.hidden { opacity:0; pointer-events:none }
 
-    .hero-subtitle {
-      font-size: 1.02rem;
-      color: var(--text-secondary);
-      max-width: 520px;
-      margin: 0 auto 12px;
-      line-height: 1.65;
+    .play-circle {
+      position:relative; width:92px; height:92px; border-radius:50%;
+      background:#fff; color:#000; display:flex; align-items:center;
+      justify-content:center; transition:transform .25s;
     }
-
-    /* ── VIDEO SECTION ── */
-    .video-section {
-      position: relative;
-      padding: 44px 0 52px;
-      background: linear-gradient(170deg, #0a0a0a 0%, #111111 50%, #0a0a0a 100%);
-      overflow: hidden;
+    .play-circle svg { margin-left:4px }
+    .play-circle::before, .play-circle::after {
+      content:""; position:absolute; inset:0; border-radius:50%;
+      border:1.5px solid rgba(255,255,255,.7); animation:ring 2.4s ease-out infinite;
     }
+    .play-circle::after { animation-delay:1.2s }
+    @keyframes ring { 0%{transform:scale(1);opacity:.9} 100%{transform:scale(2.1);opacity:0} }
+    .play-overlay:hover .play-circle { transform:scale(1.08) }
+    .play-text { font-size:17px; font-weight:500; letter-spacing:.02em; text-shadow:0 2px 16px rgba(0,0,0,.7) }
 
-    .video-glow {
-      position: absolute;
-      top: -120px; left: 50%;
-      transform: translateX(-50%);
-      width: 500px; height: 400px;
-      background: radial-gradient(ellipse, rgba(212, 168, 83, 0.06) 0%, transparent 70%);
-      pointer-events: none;
+    .hint { margin-top:16px; color:var(--muted); font-size:14px; letter-spacing:.04em }
+
+    /* ========== SCROLL ARROW ========== */
+    .scroll-arrow { display:flex; justify-content:center; margin-top:28px }
+    .scroll-arrow a {
+      display:flex; align-items:center; justify-content:center;
+      width:48px; height:48px; border-radius:50%;
+      border:1.5px solid var(--line); background:rgba(0,0,0,.03);
+      color:var(--muted); transition:all .3s ease;
+      animation:bounceDown 2s ease-in-out infinite;
     }
+    .scroll-arrow a:hover { border-color:var(--fg); color:var(--fg); background:rgba(0,0,0,.06) }
+    @keyframes bounceDown { 0%,100%{transform:translateY(0)} 50%{transform:translateY(8px)} }
 
-    .video-section .container { text-align: center; position: relative; z-index: 1; }
-
-    .section-title {
-      font-size: clamp(1.6rem, 5vw, 2.2rem);
-      font-weight: 800;
-      text-align: center;
-      margin-bottom: 10px;
-      color: var(--text-primary);
-    }
-
-    .section-title--light { color: #ffffff !important; }
-
-    .section-subtitle {
-      text-align: center;
-      color: var(--text-secondary);
-      font-size: 0.97rem;
-      max-width: 460px;
-      margin: 0 auto 28px;
-      line-height: 1.6;
-    }
-
-    .section-subtitle--light { color: rgba(255, 255, 255, 0.85) !important; }
-
-    .video-wrapper {
-      max-width: 620px;
-      margin: 0 auto;
-      border-radius: 14px;
-      overflow: hidden;
-      background: rgba(255, 255, 255, 0.04);
-      border: 1px solid rgba(255, 255, 255, 0.08);
-      aspect-ratio: 16 / 9;
-      position: relative;
-      box-shadow: 0 8px 40px rgba(0, 0, 0, 0.3), 0 0 0 1px rgba(255, 255, 255, 0.04);
-    }
-
-    .video-overlay {
-      position: absolute;
-      inset: 0;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      cursor: pointer;
-      background: rgba(0, 0, 0, 0.35);
-      transition: opacity 0.3s ease;
-      z-index: 2;
-    }
-
-    .video-overlay.hidden {
-      opacity: 0;
-      pointer-events: none;
-    }
-
-    .play-button {
-      width: 68px; height: 68px;
-      border-radius: 50%;
-      background: #ffffff;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      color: #000;
-      transition: transform 0.2s ease, box-shadow 0.2s ease;
-      margin-bottom: 12px;
-      box-shadow: 0 0 24px rgba(255, 255, 255, 0.2);
-    }
-
-    .play-button:hover {
-      transform: scale(1.08);
-      box-shadow: 0 0 40px rgba(255, 255, 255, 0.3);
-    }
-
-    .play-button svg { margin-left: 3px; }
-
-    .play-text {
-      color: rgba(255, 255, 255, 0.5);
-      font-size: 0.88rem;
-    }
-
-    /* ── CALENDLY SECTION ── */
-    .calendly-section {
-      padding: 50px 0 44px;
-    }
-
-    .calendly-section .container {
-      text-align: center;
-    }
-
-    .title-highlight {
-      background: linear-gradient(135deg, var(--gold-500), var(--gold-600));
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-      background-clip: text;
-    }
-
-    .section-divider {
-      width: 40px; height: 3px;
-      background: var(--gold-500);
-      border-radius: 2px;
-      margin: 16px auto 32px;
-    }
+    /* ========== CALENDLY ========== */
+    .calendly-section { max-width:720px; margin:80px auto 0; text-align:center }
 
     .calendly-embed-wrapper {
-      max-width: 660px;
-      margin: 0 auto;
-      border-radius: 16px;
-      overflow: hidden;
-      background: #ffffff;
-      border: 1.5px solid var(--border-medium);
-      box-shadow: 0 4px 24px rgba(0, 0, 0, 0.06);
+      max-width:660px; margin:0 auto; border-radius:var(--radius); overflow:hidden;
+      background:#fff; border:1px solid var(--line);
+      box-shadow: 0 4px 24px rgba(0,0,0,.06);
+    }
+    .calendly-inline-widget { min-width:300px; width:100%; height:700px }
+    @media (max-width:480px) { .calendly-inline-widget { height:820px } }
+
+    /* ========== BUTTONS ========== */
+    .btn {
+      position:relative; overflow:hidden; display:inline-flex;
+      align-items:center; justify-content:center; gap:10px;
+      font:inherit; font-weight:500; font-size:17px; text-decoration:none;
+      border-radius:999px; padding:16px 28px; border:none; cursor:pointer;
+      transition:transform .2s ease-out, box-shadow .3s, background .2s;
+    }
+    .btn-primary {
+      background:var(--fg); color:var(--bg);
+      box-shadow: 0 0 0 0 rgba(0,0,0,.2), 0 14px 40px -10px rgba(0,0,0,.3);
+    }
+    .btn-primary:hover {
+      box-shadow: 0 0 0 8px rgba(0,0,0,.08), 0 18px 50px -10px rgba(0,0,0,.35);
+    }
+    .btn-primary::after {
+      content:""; position:absolute; top:0; left:-60%; width:40%; height:100%;
+      background:linear-gradient(100deg, transparent, rgba(255,255,255,.18), transparent);
+      transform:skewX(-20deg); transition:left .7s;
+    }
+    .btn-primary:hover::after { left:130% }
+
+    /* ========== FOOTER ========== */
+    .site-footer {
+      max-width:840px; margin:110px auto 0; padding:28px 20px 60px;
+      border-top:1px solid var(--line); text-align:center;
+      color:rgba(0,0,0,.45); font-size:13px; line-height:1.6;
+    }
+    .footer-logo { margin-bottom:16px }
+    .footer-logo img { height:26px; width:auto; margin:0 auto; opacity:.4 }
+    .site-footer a { color:var(--fg); text-underline-offset:3px; text-decoration:underline }
+    .site-footer .copy { margin-top:10px }
+
+    /* ========== MOBILE ========== */
+    @media (max-width:600px) {
+      body { font-size:17px }
+      .hero { padding-top:24px }
+      .play-circle { width:74px; height:74px }
+      .btn { width:100%; font-size:16px; padding:15px 18px }
+      .video-section { margin-top:10px }
+      .calendly-section { margin-top:56px }
     }
 
-    .calendly-inline-widget {
-      min-width: 300px;
-      width: 100%;
-      height: 700px;
+    @media (prefers-reduced-motion:reduce) {
+      *, *::before, *::after { animation:none !important; transition:none !important; scroll-behavior:auto !important }
+      .js .reveal { opacity:1; transform:none; filter:none }
     }
-
-    @media (max-width: 480px) {
-      .calendly-inline-widget {
-        height: 820px;
-      }
-    }
-
-    /* ── SOCIAL PROOF (Placeholder) ── */
-    .social-proof-section {
-      position: relative;
-      padding: 48px 0;
-      background: linear-gradient(170deg, #0a0a0a 0%, #111111 50%, #0a0a0a 100%);
-      display: none; /* Hidden until content is provided */
-    }
-
-    .social-proof-section .container { text-align: center; }
-
-    .testimonial-grid {
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 16px;
-      max-width: 560px;
-      margin: 0 auto;
-    }
-
-    @media (min-width: 640px) {
-      .testimonial-grid {
-        grid-template-columns: 1fr 1fr;
-      }
-    }
-
-    .testimonial-card {
-      background: rgba(255, 255, 255, 0.04);
-      border: 1px solid rgba(255, 255, 255, 0.08);
-      border-radius: 14px;
-      padding: 24px;
-      text-align: left;
-    }
-
-    .testimonial-card .stars {
-      color: var(--gold-500);
-      font-size: 0.95rem;
-      margin-bottom: 10px;
-    }
-
-    .testimonial-card .quote {
-      color: rgba(255, 255, 255, 0.85);
-      font-size: 0.92rem;
-      line-height: 1.6;
-      margin-bottom: 14px;
-    }
-
-    .testimonial-card .author {
-      color: rgba(255, 255, 255, 0.5);
-      font-size: 0.82rem;
-      font-weight: 600;
-    }
-
-    /* ── FOOTER ── */
-    .footer {
-      text-align: center;
-      padding: 32px 0;
-      border-top: 1px solid var(--border-light);
-    }
-
-    .footer-logo { margin-bottom: 16px; }
-
-    .footer-logo img {
-      height: 26px; width: auto;
-      margin: 0 auto;
-      object-fit: contain;
-      opacity: 0.5;
-    }
-
-    .footer-text {
-      font-size: 0.8rem;
-      color: var(--text-muted);
-      margin-bottom: 10px;
-      line-height: 1.5;
-    }
-
-    .footer-text a {
-      color: var(--gold-500);
-      text-decoration: underline;
-      text-underline-offset: 2px;
-    }
-
-    .footer-text a:hover { color: var(--gold-600); }
-
-    .footer-copy {
-      font-size: 0.73rem;
-      color: var(--text-muted);
-      opacity: 0.7;
-    }
-
-    /* ── SCROLL ARROW ── */
-    .scroll-arrow {
-      display: flex;
-      justify-content: center;
-      padding: 28px 0 12px;
-      
-    }
-
-    .scroll-arrow a {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      width: 48px;
-      height: 48px;
-      border-radius: 50%;
-      border: 1.5px solid rgba(255, 255, 255, 0.12);
-      background: rgba(255, 255, 255, 0.04);
-      color: rgba(255, 255, 255, 0.6);
-      transition: all 0.3s ease;
-      animation: bounceDown 2s ease-in-out infinite;
-    }
-
-    .scroll-arrow a:hover {
-      border-color: var(--gold-500);
-      color: var(--gold-500);
-      background: rgba(212, 168, 83, 0.08);
-    }
-
-    @keyframes bounceDown {
-      0%, 100% { transform: translateY(0); }
-      50% { transform: translateY(8px); }
-    }
-
   </style>
 
   <!-- Meta Pixel Code -->
@@ -384,120 +273,168 @@
   <!-- End Meta Pixel Code -->
 </head>
 <body>
-    <main>
-      <!-- Hero -->
-      <section class="hero">
-        <div class="container">
-          <a href="/" class="logo-link" aria-label="DSU Platinum Home">
-            <img src="/dsu-logo.png" alt="DSU Platinum" class="logo" width="160" height="40" />
-          </a>
-          <h1 class="hero-title">
-            Your Next Step to <span class="highlight">Financial Freedom</span>
-          </h1>
-          <p class="hero-subtitle">
-            Watch the short video below, then book your free discovery call to see if DSU Platinum is the right fit for you.
-          </p>
-        </div>
-      </section>
+  <div class="progress" id="progress" aria-hidden="true"></div>
+  <div class="bg-grid" aria-hidden="true"></div>
+  <div class="spot" aria-hidden="true"></div>
+  <div class="grain" aria-hidden="true"></div>
 
-      <!-- Video Section -->
-      <section class="video-section">
-        <div class="video-glow"></div>
-        <div class="container">
-          <h2 class="section-title section-title--light">Watch This First</h2>
-          <p class="section-subtitle section-subtitle--light">This short video explains everything you need to know before booking your call.</p>
-          <div class="video-wrapper" id="videoWrapper">
-            <video id="heroVideo" preload="metadata" playsinline poster="/dsu-banner.webp"
-              style="width:100%; height:100%; object-fit:cover; border-radius: 14px;">
-              <source src="https://pub-810144e9d2da4271830db39c63667a63.r2.dev/typeform_check.mp4" type="video/mp4" />
-              Your browser does not support the video tag.
-            </video>
-            <div class="video-overlay" id="videoOverlay">
-              <div class="play-button" id="playButton" role="button" tabindex="0" aria-label="Play Video">
-                <svg width="44" height="44" viewBox="0 0 24 24" fill="currentColor"><polygon points="5,3 19,12 5,21"/></svg>
-              </div>
-              <p class="play-text">Watch the Video</p>
-            </div>
+  <header class="site-header">
+    <a href="/" class="logo" aria-label="DSU Platinum">
+      <img src="/dsu-logo.png" alt="DSU Platinum" width="165" height="48">
+    </a>
+  </header>
+
+  <main>
+    <!-- Hero -->
+    <section class="hero">
+      <h1 id="h1">Your Next Step to <em>Financial Freedom</em></h1>
+      <p class="lead reveal" style="--d:.5s">Watch the short video below, then book your free discovery call to see if DSU Platinum is the right fit for you.</p>
+    </section>
+
+    <!-- Video Section (dark band) -->
+    <div class="video-band">
+    <section class="video-section reveal" id="videoSection" style="--d:.1s">
+      <div class="step-label center"><span class="num">01</span> Watch this first</div>
+      <h2 class="section-heading">This short video explains <em>everything</em></h2>
+      <div class="frame">
+        <div class="player" id="player">
+          <video id="heroVideo" preload="metadata" playsinline poster="/dsu-banner.webp"
+            style="width:100%; height:100%; object-fit:cover;">
+            <source src="https://pub-810144e9d2da4271830db39c63667a63.r2.dev/typeform_check.mp4" type="video/mp4">
+          </video>
+          <div class="play-overlay" id="videoOverlay">
+            <span class="play-circle">
+              <svg viewBox="0 0 24 24" width="34" height="34" aria-hidden="true"><path d="M8 5v14l11-7z" fill="currentColor"/></svg>
+            </span>
+            <span class="play-text">Play with sound</span>
           </div>
         </div>
-        <!-- Scroll Arrow -->
-        <div class="scroll-arrow">
-          <a href="#calendly" aria-label="Scroll to booking">
-            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
-          </a>
-        </div>
-      </section>
+      </div>
+      <p class="hint">About 2 minutes. Sound on.</p>
+      <div class="scroll-arrow">
+        <a href="#calendly" aria-label="Scroll to booking">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+        </a>
+      </div>
+    </section>
+    </div>
 
+    <!-- Calendly Section -->
+    <section class="calendly-section reveal" id="calendly" style="--d:.1s">
+      <div class="step-label center"><span class="num">02</span> Book your call</div>
+      <h2 class="section-heading">Pick a time for your <em>Discovery Call</em></h2>
+      <p class="lead" style="margin-bottom:28px">Free, no-obligation. We'll answer all your questions.</p>
+      <div class="calendly-embed-wrapper">
+        <div class="calendly-inline-widget" data-url="https://calendly.com/desirichkid/discovery?hide_gdpr_banner=1&background_color=ffffff&text_color=111111&primary_color=111111"></div>
+      </div>
+    </section>
+  </main>
 
-      <!-- Calendly Section -->
-      <section class="calendly-section" id="calendly">
-        <div class="container">
-          <h2 class="section-title">Book Your <span class="title-highlight">Discovery Call</span></h2>
-          <p class="section-subtitle">Pick a time that works for you. This is a free, no-obligation call.</p>
-          <div class="section-divider"></div>
-          <div class="calendly-embed-wrapper">
-            <div class="calendly-inline-widget" data-url="https://calendly.com/desirichkid/discovery?hide_gdpr_banner=1&background_color=ffffff&text_color=111118&primary_color=d4a853"></div>
-          </div>
-        </div>
-      </section>
-
-      <!-- Social Proof Section (hidden placeholder – will be activated when content is provided) -->
-      <section class="social-proof-section" id="socialProof">
-        <div class="container">
-          <h2 class="section-title section-title--light">What Others <span class="highlight">Say</span></h2>
-          <p class="section-subtitle section-subtitle--light">Real results from real people.</p>
-          <div class="testimonial-grid" id="testimonialGrid">
-            <!-- Testimonials will be inserted here -->
-          </div>
-        </div>
-      </section>
-
-      <!-- Footer -->
-      <footer class="footer">
-        <div class="container">
-          <div class="footer-logo">
-            <img src="/dsu-logo.png" alt="DSU Platinum" width="140" height="32" />
-          </div>
-          <p class="footer-text">
-            By booking a call you agree to our
-            <a href="https://dsu-call-booked.vercel.app/privacy" target="_blank" rel="noopener">Privacy Policy</a> and
-            <a href="https://dsu-call-booked.vercel.app/terms" target="_blank" rel="noopener">Terms of Service</a>.
-          </p>
-          <p class="footer-copy">&copy; 2026 DSU Platinum. All rights reserved.</p>
-        </div>
-      </footer>
-    </main>
+  <footer class="site-footer">
+    <div class="footer-logo">
+      <img src="/dsu-logo.png" alt="DSU Platinum" width="140" height="32">
+    </div>
+    <p>By booking a call you agree to our <a href="https://dsu-call-booked.vercel.app/privacy" target="_blank" rel="noopener">Privacy Policy</a> and <a href="https://dsu-call-booked.vercel.app/terms" target="_blank" rel="noopener">Terms of Service</a>.</p>
+    <p class="copy">&copy; <span id="year">2026</span> DSU Platinum. All rights reserved.</p>
+  </footer>
 
   <!-- Calendly Widget Script -->
-  <script type="text/javascript" src="https://assets.calendly.com/assets/external/widget.js" async></script>
+  <script src="https://assets.calendly.com/assets/external/widget.js" async></script>
 
   <script>
-    // ── Video Player ──
-    (function () {
-      var overlay = document.getElementById('videoOverlay');
-      var video = document.getElementById('heroVideo');
-      if (!overlay || !video) return;
+  (function () {
+    var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var finePointer = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
 
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // ---------- Headline: word-by-word reveal ----------
+    (function splitHeadline() {
+      var h1 = document.getElementById('h1'), n = 0;
+      if (!h1 || reduce) return;
+      function walk(node) {
+        Array.prototype.slice.call(node.childNodes).forEach(function (c) {
+          if (c.nodeType === 3) {
+            var frag = document.createDocumentFragment();
+            c.textContent.split(/(\s+)/).forEach(function (part) {
+              if (!part) return;
+              if (/^\s+$/.test(part)) { frag.appendChild(document.createTextNode(' ')); return; }
+              var w = document.createElement('span'); w.className = 'w';
+              var s = document.createElement('span'); s.style.setProperty('--i', n++); s.textContent = part;
+              w.appendChild(s); frag.appendChild(w);
+            });
+            node.replaceChild(frag, c);
+          } else if (c.nodeType === 1) { walk(c); }
+        });
+      }
+      walk(h1);
+    })();
+
+    // ---------- Reveal on scroll ----------
+    var els = document.querySelectorAll('.reveal');
+    if ('IntersectionObserver' in window && !reduce) {
+      var io = new IntersectionObserver(function (entries) {
+        entries.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
+      }, { threshold: 0.12, rootMargin: '0px 0px -6% 0px' });
+      els.forEach(function (el) { io.observe(el); });
+    } else { els.forEach(function (el) { el.classList.add('in'); }); }
+
+    // ---------- Scroll progress ----------
+    var bar = document.getElementById('progress');
+    var ticking = false;
+    function onScroll() {
+      var h = document.documentElement.scrollHeight - window.innerHeight;
+      if (bar) bar.style.transform = 'scaleX(' + (h > 0 ? Math.min(1, window.scrollY / h) : 0) + ')';
+      ticking = false;
+    }
+    window.addEventListener('scroll', function () { if (!ticking) { ticking = true; requestAnimationFrame(onScroll); } }, { passive: true });
+    onScroll();
+
+    // ---------- Cursor spotlight ----------
+    if (finePointer && !reduce) {
+      var raf = 0, root = document.documentElement;
+      window.addEventListener('pointermove', function (e) {
+        if (!raf) raf = requestAnimationFrame(function () {
+          root.style.setProperty('--mx', e.clientX + 'px');
+          root.style.setProperty('--my', e.clientY + 'px');
+          raf = 0;
+        });
+      }, { passive: true });
+
+      // Magnetic buttons
+      document.querySelectorAll('.btn-magnetic').forEach(function (b) {
+        b.addEventListener('pointermove', function (e) {
+          var r = b.getBoundingClientRect();
+          var x = (e.clientX - (r.left + r.width / 2)) * 0.18;
+          var y = (e.clientY - (r.top + r.height / 2)) * 0.28;
+          b.style.transform = 'translate(' + x + 'px,' + y + 'px)';
+        });
+        b.addEventListener('pointerleave', function () { b.style.transform = ''; });
+      });
+    }
+
+    // ---------- Video Player ----------
+    var overlay = document.getElementById('videoOverlay');
+    var video = document.getElementById('heroVideo');
+    if (overlay && video) {
       function play() {
         overlay.classList.add('hidden');
         video.controls = true;
-        video.play().catch(function(){});
+        video.muted = false;
+        var p = video.play();
+        if (p && p.catch) p.catch(function () { video.muted = true; video.play(); });
       }
-
       overlay.addEventListener('click', play);
-      overlay.addEventListener('keydown', function(e) {
+      overlay.addEventListener('keydown', function (e) {
         if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); play(); }
       });
+      video.addEventListener('ended', function () { overlay.classList.remove('hidden'); });
+    }
 
-      video.addEventListener('ended', function() {
-        overlay.classList.remove('hidden');
-      });
-    })();
-
-    // ── Calendly Redirect Listener ──
+    // ---------- Calendly Redirect Listener ----------
     // When a user finishes booking, redirect to the confirmation page
     // Forward fbclid for Meta Pixel attribution across domains
-    window.addEventListener('message', function(e) {
+    window.addEventListener('message', function (e) {
       if (e.origin === 'https://calendly.com' && e.data && e.data.event === 'calendly.event_scheduled') {
         var redirectUrl = 'https://dsu-call-booked.vercel.app/';
 
@@ -511,6 +448,7 @@
         window.location.href = redirectUrl;
       }
     });
+  })();
   </script>
 </body>
 </html>
