@@ -338,6 +338,26 @@
     <p class="copy">&copy; <span id="year">2026</span> DSU Platinum. All rights reserved.</p>
   </footer>
 
+  <!-- UTM → Calendly passthrough -->
+  <script>
+  (function () {
+    var params = new URLSearchParams(window.location.search);
+    var utmKeys = ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term'];
+    var extra = [];
+    utmKeys.forEach(function (k) {
+      var v = params.get(k);
+      if (v) extra.push(k + '=' + encodeURIComponent(v));
+    });
+    if (extra.length) {
+      var widget = document.querySelector('.calendly-inline-widget');
+      if (widget) {
+        var url = widget.getAttribute('data-url');
+        widget.setAttribute('data-url', url + '&' + extra.join('&'));
+      }
+    }
+  })();
+  </script>
+
   <!-- Calendly Widget Script -->
   <script src="https://assets.calendly.com/assets/external/widget.js" async></script>
 
