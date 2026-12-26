@@ -248,6 +248,16 @@
       .calendly-section { margin-top:56px }
     }
 
+    /* ========== WHAT TO EXPECT ========== */
+    .expect-section{max-width:620px;margin:60px auto 0;text-align:center}
+    .expect-grid{display:flex;flex-direction:column;gap:0;margin-top:24px;text-align:left}
+    .expect-row{display:flex;align-items:flex-start;gap:16px;padding:18px 0;border-bottom:1px solid var(--line)}
+    .expect-row:last-child{border-bottom:none}
+    .expect-icon{width:40px;height:40px;border-radius:10px;background:var(--card);display:flex;align-items:center;justify-content:center;flex-shrink:0}
+    .expect-icon svg{width:20px;height:20px;color:var(--fg)}
+    .expect-body h3{font-size:16px;font-weight:600;margin-bottom:2px}
+    .expect-body p{font-size:15px;color:var(--muted);line-height:1.5}
+
     @media (prefers-reduced-motion:reduce) {
       *, *::before, *::after { animation:none !important; transition:none !important; scroll-behavior:auto !important }
       .js .reveal { opacity:1; transform:none; filter:none }
@@ -326,6 +336,40 @@
       <p class="lead" style="margin-bottom:28px">Free, no-obligation. We'll answer all your questions.</p>
       <div class="calendly-embed-wrapper">
         <div class="calendly-inline-widget" data-url="https://calendly.com/desirichkid/discovery?hide_gdpr_banner=1&background_color=ffffff&text_color=111111&primary_color=111111"></div>
+      </div>
+    </section>
+
+    <!-- What to Expect -->
+    <section class="expect-section reveal" style="--d:.15s">
+      <h2 class="section-heading">What to <em>Expect</em></h2>
+      <div class="expect-grid">
+        <div class="expect-row">
+          <div class="expect-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
+          </div>
+          <div class="expect-body">
+            <h3>30 Minutes, Zero Pressure</h3>
+            <p>A focused conversation - no sales pitch, no obligations. Just honest answers to your questions.</p>
+          </div>
+        </div>
+        <div class="expect-row">
+          <div class="expect-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+          </div>
+          <div class="expect-body">
+            <h3>Personalized Strategy</h3>
+            <p>We review your current situation and goals to create a roadmap tailored specifically to you.</p>
+          </div>
+        </div>
+        <div class="expect-row">
+          <div class="expect-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+          </div>
+          <div class="expect-body">
+            <h3>Clear Next Steps</h3>
+            <p>You'll leave knowing exactly whether DSU Platinum is the right fit and what to do next.</p>
+          </div>
+        </div>
       </div>
     </section>
   </main>
@@ -433,39 +477,68 @@
       });
     }
 
-    // ---------- Video Player ----------
+    // ---------- Video Player + Meta Pixel Tracking ----------
     var overlay = document.getElementById('videoOverlay');
     var video = document.getElementById('heroVideo');
     if (overlay && video) {
+      var videoPlayed = false;
+      var milestones = { 25: false, 50: false, 75: false, 100: false };
+
       function play() {
         overlay.classList.add('hidden');
         video.controls = true;
         video.muted = false;
         var p = video.play();
         if (p && p.catch) p.catch(function () { video.muted = true; video.play(); });
+        if (!videoPlayed) {
+          videoPlayed = true;
+          if (typeof fbq === 'function') fbq('trackCustom', 'VideoPlay');
+        }
       }
       overlay.addEventListener('click', play);
       overlay.addEventListener('keydown', function (e) {
         if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); play(); }
       });
       video.addEventListener('ended', function () { overlay.classList.remove('hidden'); });
+
+      video.addEventListener('timeupdate', function () {
+        if (!video.duration) return;
+        var pct = Math.floor((video.currentTime / video.duration) * 100);
+        [25, 50, 75, 100].forEach(function (m) {
+          if (pct >= m && !milestones[m]) {
+            milestones[m] = true;
+            if (typeof fbq === 'function') fbq('trackCustom', 'VideoWatched' + m);
+          }
+        });
+      });
     }
 
     // ---------- Calendly Redirect Listener ----------
-    // When a user finishes booking, redirect to the confirmation page
-    // Forward fbclid for Meta Pixel attribution across domains
+    // Fire Schedule event, extract invitee data, redirect to confirmation page
     window.addEventListener('message', function (e) {
       if (e.origin === 'https://calendly.com' && e.data && e.data.event === 'calendly.event_scheduled') {
-        var redirectUrl = 'https://dsu-call-booked.vercel.app/';
+        // Fire Meta Pixel Schedule event
+        if (typeof fbq === 'function') fbq('track', 'Schedule');
 
-        // Forward fbclid from ad click URL to maintain Meta attribution
-        var params = new URLSearchParams(window.location.search);
-        var fbclid = params.get('fbclid');
-        if (fbclid) {
-          redirectUrl += '?fbclid=' + encodeURIComponent(fbclid);
-        }
+        // Build redirect URL with all available data
+        var rp = new URLSearchParams();
 
-        window.location.href = redirectUrl;
+        // Forward fbclid for Meta attribution
+        var pageParams = new URLSearchParams(window.location.search);
+        var fbclid = pageParams.get('fbclid');
+        if (fbclid) rp.set('fbclid', fbclid);
+
+        // Extract invitee data from Calendly payload if available
+        var payload = e.data.payload || {};
+        var inv = payload.invitee || {};
+        var evt = payload.event || {};
+
+        if (inv.name) rp.set('invitee_full_name', inv.name);
+        if (evt.start_time) rp.set('event_start_time', evt.start_time);
+        if (evt.end_time) rp.set('event_end_time', evt.end_time);
+
+        var qs = rp.toString();
+        window.location.href = 'https://dsu-call-booked.vercel.app/' + (qs ? '?' + qs : '');
       }
     });
   })();
